@@ -23,7 +23,7 @@ export default function CoordinatorMode({ onClose }) {
           <div>
             <p className="font-sans text-[10px] uppercase tracking-[0.34em] text-[var(--color-primary)]">Event-day workspace</p>
             <h1 id="coordinator-title" className="m-0 mt-2 font-serif text-3xl font-light text-[var(--color-text)] md:text-5xl">Coordinator Mode</h1>
-            <p className="mt-2 font-serif text-sm italic text-[var(--color-text-muted)]">Divine &amp; Francis · May 22, 2027</p>
+            <p className="mt-2 font-serif text-sm italic text-[var(--color-text-muted)]">Ellyn &amp; Ramil · May 22, 2027</p>
           </div>
           <button type="button" onClick={onClose} className="rounded-full border border-[#C48C78]/35 bg-[var(--color-surface)]/70 p-2 text-[var(--color-text)] transition-colors hover:border-[#C48C78]" aria-label="Close Coordinator Mode"><X className="h-5 w-5" /></button>
         </header>
