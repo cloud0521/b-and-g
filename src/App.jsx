@@ -967,9 +967,9 @@ export default function App() {
                     whileHover={{ scale: 1.18, rotate: 8 }}
                     className="absolute -left-[15px] top-0 h-7 w-7 rounded-full object-cover drop-shadow-[0_2px_5px_rgba(103,43,69,0.35)]"
                   />
-                  <span className="text-xs font-semibold tracking-widest text-[var(--color-primary)] uppercase">{item.year}</span>
+                  <span className="text-s font-semibold tracking-widest text-[var(--color-primary)] uppercase">{item.year}</span>
                   <h3 className="text-xl md:text-2xl font-serif font-light text-[var(--color-text)] mt-1 mb-1 group-hover:text-[var(--color-primary)] transition-colors duration-300">{item.title}</h3>
-                  <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">{item.description}</p>
+                  <p className="text-sm text-[var(--color-text-dark)] leading-relaxed">{item.description}</p>
                 </motion.div>
               ))}
             </div>
