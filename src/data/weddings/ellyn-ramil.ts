@@ -1,12 +1,12 @@
 import type { WeddingExperience } from '../../types/wedding';
-import { divineFrancisGallery } from '../gallery';
+import { ellynramilGallery } from '../gallery';
 
-export const divineFrancisWedding: WeddingExperience = {
+export const ellynramilWedding: WeddingExperience = {
   identity: {
-    slug: 'divine-and-francis',
-    coupleNames: 'Divine & Francis',
+    slug: 'ellyn-and-ramil',
+    coupleNames: 'ellyn & ramil',
     shortNames: 'D & F',
-    monogramAlt: 'Divine and Francis wedding monogram',
+    monogramAlt: 'ellyn and ramil wedding monogram',
     weddingDate: '2027-05-22T15:00:00+08:00',
   },
   branding: {
@@ -39,7 +39,7 @@ export const divineFrancisWedding: WeddingExperience = {
     dressCode: {
       name: 'Garden Formal',
       description: 'We would love to see you in dusty rose, sage, champagne, or warm neutral tones.',
-      colors: ['#C27C91', '#93A387', '#D9C6A5', '#B88A72'],
+      colors: ['#B83E6A', '#9D86B8', '#78917D', '#C7A46E'],
     },
   },
   chapters: [
@@ -54,12 +54,12 @@ export const divineFrancisWedding: WeddingExperience = {
           { label: '2019', title: 'The Beginning', description: 'Two lives crossed at just the right moment, and an ordinary day became the beginning of something extraordinary.' },
           { label: '2020', title: 'Love, From a Distance', description: 'When the world slowed down, their story kept moving through midnight calls, handwritten notes, and Sunday breakfasts over video.' },
           { label: '2023', title: 'A Life in the Little Things', description: 'New jobs, road trips, rescued plants, and ordinary Tuesdays became proof that home was never a place—it was each other.' },
-          { label: '2026', title: 'The Promise', description: 'With full hearts, Divine and Francis chose each other for every chapter still to come.' },
+          { label: '2026', title: 'The Promise', description: 'With full hearts, ellyn and ramil chose each other for every chapter still to come.' },
         ],
       }],
     },
   ],
-  gallery: divineFrancisGallery.map(({ id, preloadSrc, alt, caption }) => ({ id, src: preloadSrc, alt, caption })),
+  gallery: ellynramilGallery.map(({ id, preloadSrc, alt, caption }) => ({ id, src: preloadSrc, alt, caption })),
   entourage: [
     { id: 'maid-of-honor', name: 'Elena Reyes', role: 'Maid of Honor' },
     { id: 'best-man', name: 'Marco Villanueva', role: 'Best Man' },

@@ -121,4 +121,3 @@ select public.configure_wedding_owner(
   'p-and-r',
   'p-and-r-Password'
 );
-

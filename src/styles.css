@@ -4,6 +4,62 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-background: #fbf2ee;
+  --color-background-alt: #f6e7e2;
+  --color-surface: #fff9f6;
+  --color-surface-alt: #f2deda;
+  --color-surface-hover: #f8e9e6;
+  --color-surface-active: #efd7de;
+  --color-overlay: #351923;
+  --color-text: #4f2d38;
+  --color-text-muted: #806873;
+  --color-text-soft: #654a55;
+  --color-heading: #672b45;
+  --color-primary: #b83e6a;
+  --color-secondary: #ae8a5c;
+  --color-accent: #9d86b8;
+  --color-accent-soft: #b8a6cb;
+  --color-highlight: #c7a46e;
+  --color-button-background: #ad365f;
+  --color-button-hover: #8e294b;
+  --color-button-text: #fff9f6;
+  --color-error: #a83252;
+  --color-success: #78917d;
+  --color-decorative-light: #fff4ec;
+  --color-decorative-contrast: #6e2440;
+  --color-botanical-overlay: #edf2ea;
+  --color-animation-accent: #d77a9c;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+  --effect-shadow: 0 10px 28px rgba(10, 2, 5, 0.25);
+  --effect-shadow-strong: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --effect-glow: 0 0 16px rgba(196, 140, 120, 0.9);
+  --effect-glow-soft: 0 0 10px rgba(196, 140, 120, 0.6);
+  --effect-logo-glow: 0 2px 8px rgba(247, 232, 180, 0.35);
+  --effect-logo-glow-soft: 0 2px 8px rgba(247, 232, 180, 0.3);
+  --effect-logo-glow-expanded: 0 0 28px rgba(247, 232, 180, 0.5);
+  --effect-bible-glow: 0 0 25px rgba(196, 140, 120, 0.6);
+  --effect-sparkle-glow: 0 0 8px rgba(247, 232, 180, 0.75);
+  --effect-active-glow: 0 0 8px rgba(196, 140, 120, 0.8);
+  --effect-text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --effect-card-text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+  --effect-curtain-shadow: 0 3px 15px rgba(0, 0, 0, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.15);
+  --effect-curtain-shadow-hover: 0 3px 20px rgba(176, 141, 87, 0.4);
+  --effect-seal-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+  --effect-quote-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --gradient-gallery-loading: linear-gradient(135deg, #f6e7e2, #e9d2da, #f6e7e2);
+  --gradient-curtain: linear-gradient(135deg, #b83e6a, #8f2d50, #5a2037);
+  --gradient-hero-overlay: linear-gradient(180deg, rgba(255, 249, 246, 0.12), rgba(251, 242, 238, 0.18) 48%, rgba(246, 231, 226, 0.5));
+  --gradient-chapter-overlay: linear-gradient(180deg, rgba(255, 249, 246, 0.16) 0%, rgba(251, 242, 238, 0.08) 48%, rgba(246, 231, 226, 0.48) 100%);
+  --gradient-chapter-glow: radial-gradient(circle at 50% 42%, rgba(255, 249, 246, 0.34), transparent 52%);
+  --gradient-ambient-glow: radial-gradient(circle at 50% 30%, rgba(216, 122, 156, 0.13), transparent 70%);
+  --gradient-bible-aura: radial-gradient(circle at 50% 75%, rgba(184, 62, 106, 0.16), transparent 60%);
+  --gradient-curtain-light-left: linear-gradient(90deg, transparent, rgba(174, 138, 92, 0.12));
+  --gradient-curtain-light-right: linear-gradient(-90deg, transparent, rgba(174, 138, 92, 0.12));
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -17,28 +73,25 @@
   }
 
   :focus-visible {
-    outline: 2px solid #f7e8b4;
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
 }
 
 @layer utilities {
-  .font-great-vibes { font-family: 'Great Vibes', cursive; }
-  .font-serif { font-family: 'Cormorant Garamond', serif; }
-  .font-sans { font-family: 'Montserrat', sans-serif; }
+  .font-great-vibes { font-family: var(--font-script); }
+  .font-serif { font-family: var(--font-heading); }
+  .font-sans { font-family: var(--font-body); }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-@layer components {
-  .rsvp-note[open] > p {
-    animation: rsvp-note-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-}
-
-@keyframes rsvp-note-reveal {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Headings have their own color token without changing existing typography. */
+h1.font-serif,
+h2.font-serif,
+h3.font-serif,
+h4.font-serif {
+  color: var(--color-heading);
 }
 
 @media (prefers-reduced-motion: reduce) {
