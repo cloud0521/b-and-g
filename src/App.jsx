@@ -4,7 +4,6 @@ import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Clock3, ExternalL
 
 import logo from './assets/john-kaye/logo.webp';
 import hero from './assets/john-kaye/a9.webp';
-import floralPaper from './assets/gallery/bg1.webp';
 import storyPortrait from './assets/john-kaye/a7.webp';
 import storyDetail from './assets/john-kaye/a9.webp';
 import promisePortrait from './assets/john-kaye/a11.webp';
@@ -16,6 +15,8 @@ import floralCardBottom from './assets/john-kaye/florals/s9.webp';
 import churchVenue from './assets/church-venue.webp';
 import receptionVenue from './assets/reception-venue.webp';
 import attireBackground from './assets/attire-bg.webp';
+import leftCurtain from './assets/leftCurtain.webp';
+import rightCurtain from './assets/rightCurtain.webp';
 import { johnKayeGallery } from './data/gallery';
 import { useWeddingExperience } from './contexts/WeddingExperienceContext';
 import { isSupabaseConfigured, supabase, weddingSlug } from './lib/supabase';
@@ -73,8 +74,7 @@ function OpeningSequence({ verse, citation, names, onComplete }) {
 
   const openSeal = () => {
     setStage('opening');
-    window.setTimeout(() => setStage('closing'), reduced ? 500 : 6400);
-    window.setTimeout(onComplete, reduced ? 720 : 7900);
+    window.setTimeout(onComplete, reduced ? 720 : 6200);
   };
 
   return (
@@ -90,27 +90,18 @@ function OpeningSequence({ verse, citation, names, onComplete }) {
       )}
 
       {stage === 'seal' && (
-        <motion.section key="seal" className="opening opening--paper" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.img src={floralPaper} alt="" aria-hidden="true" className="seal-floral-background" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: .26, scale: 1 }} transition={{ duration: 1.4, ease }} />
-          <div className="paper-grain" />
-          <motion.div initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1, ease }} className="envelope-scene">
-            <p className="eyebrow">A private invitation</p>
-            <div className="envelope">
-              <div className="envelope-flap" />
-              <div className="envelope-letter"><span>{names}</span></div>
-              <button type="button" className="wax-seal" onClick={openSeal} aria-label="Break the seal and open the invitation">
-                <span>J</span><small>&amp;</small><span>K</span>
-              </button>
-            </div>
-            <p className="seal-hint">Tap the seal to enter</p>
-          </motion.div>
+        <motion.section key="seal" className="opening opening--curtain" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }} transition={{ duration: reduced ? .1 : .65 }}>
+          <button type="button" className="curtain-entrance" onClick={openSeal} aria-label="Open John and Kaye's private invitation">
+            <img src={leftCurtain} alt="" aria-hidden="true" />
+            <img src={rightCurtain} alt="" aria-hidden="true" />
+          </button>
         </motion.section>
       )}
 
       {stage === 'opening' && (
         <motion.section key="opening" className="opening opening--paper" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .992, filter: reduced ? 'none' : 'blur(10px)' }} transition={{ duration: reduced ? .15 : 1.5, ease }}>
           <div className="paper-grain" />
-          <motion.div className="invitation-card" initial={{ y: 180, rotateX: -18, scale: 0.82, opacity: 0 }} animate={{ y: 0, rotateX: 0, scale: 1, opacity: 1 }} transition={{ duration: reduced ? 0.2 : 1.4, ease }}>
+          <motion.div className="invitation-card" initial={{ scale: reduced ? 1 : .98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: reduced ? .15 : 1.3, delay: reduced ? 0 : .08, ease: [0.22, 1, 0.36, 1] }}>
             <motion.img src={floralCorner} alt="" aria-hidden="true" className="card-floral card-floral--top" initial={{ opacity: 0, x: -24, y: -18, scale: .82 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 1.15, delay: .45, ease }} />
             <motion.img src={floralCardBottom} alt="" aria-hidden="true" className="card-floral card-floral--bottom" rotate={90} initial={{ opacity: 0, x: 24, y: 18, scale: .82 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 1.15, delay: .8, ease }} />
             <motion.div className="monogram-aura" initial={{ opacity: 0, scale: .72 }} animate={{ opacity: [0, .22, .12, 0], scale: [.72, 1.04, 1.12, 1.2] }} transition={{ duration: 2.5, delay: 1.15, times: [0, .32, .7, 1], ease: 'easeOut' }} />
@@ -120,6 +111,10 @@ function OpeningSequence({ verse, citation, names, onComplete }) {
             <motion.h2 initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .9, delay: 3.45, ease }}>{names}</motion.h2>
             <motion.span className="reveal-hold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6, delay: 4.25 }}>Our story awaits</motion.span>
           </motion.div>
+          <div className="curtain-opening" aria-hidden="true">
+            <motion.img className="curtain-door curtain-door--left" src={leftCurtain} alt="" initial={{ rotateY: 0, opacity: 1, filter: 'brightness(1)' }} animate={{ rotateY: reduced ? 90 : [0, 58, 82, 88], opacity: reduced ? 0 : [1, .38, 0, 0], filter: reduced ? 'brightness(.82)' : ['brightness(1)', 'brightness(.86)', 'brightness(.76)', 'brightness(.76)'] }} transition={{ duration: reduced ? .2 : 1.6, times: reduced ? undefined : [0, .46, .78, 1], ease: [0.22, 1, 0.36, 1] }} />
+            <motion.img className="curtain-door curtain-door--right" src={rightCurtain} alt="" initial={{ rotateY: 0, opacity: 1, filter: 'brightness(1)' }} animate={{ rotateY: reduced ? -90 : [0, -58, -82, -88], opacity: reduced ? 0 : [1, .38, 0, 0], filter: reduced ? 'brightness(.82)' : ['brightness(1)', 'brightness(.86)', 'brightness(.76)', 'brightness(.76)'] }} transition={{ duration: reduced ? .2 : 1.6, times: reduced ? undefined : [0, .46, .78, 1], ease: [0.22, 1, 0.36, 1] }} />
+          </div>
         </motion.section>
       )}
     </AnimatePresence>
