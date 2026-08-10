@@ -398,7 +398,7 @@ export default function App() {
         <section className="afterword page-section">
           <Reveal className="gift-note"><Gift /><p>{gifts[0]?.title}</p><span>{gifts[0]?.description}</span><small>{gifts[0]?.details}</small></Reveal>
           <Reveal className="faq-list"><p className="eyebrow">A few thoughtful notes</p>{faqs.map((faq) => <article key={faq.id}><button type="button" onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)} aria-expanded={openFaq === faq.id}><span>{faq.question}</span><motion.i animate={{ rotate: openFaq === faq.id ? 180 : 0 }}><ChevronDown /></motion.i></button><AnimatePresence>{openFaq === faq.id && <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{faq.answer}</motion.p>}</AnimatePresence></article>)}</Reveal>
-          <Reveal className="closing"><FloralAccent src={floralDivider} className="floral-closing" delay={0.1} rotation={25} /><img src={logo} alt="" /><p>Until forever begins.</p><h2>John &amp; Kaye</h2><span>{branding.signature}</span></Reveal>
+          <Reveal className="closing"><img src={logo} alt="" /><p>Until forever begins.</p><h2>John &amp; Kaye</h2><span>{branding.signature}</span></Reveal>
         </section>
       </main>
     </div>
