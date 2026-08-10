@@ -1,12 +1,12 @@
 import type { WeddingExperience } from '../../types/wedding';
-import { ellynramilGallery } from '../gallery';
+import { johnKayeGallery } from '../gallery';
 
-export const ellynramilWedding: WeddingExperience = {
+export const johnKayeWedding: WeddingExperience = {
   identity: {
-    slug: 'ellyn-and-ramil',
-    coupleNames: 'ellyn & ramil',
-    shortNames: 'D & F',
-    monogramAlt: 'ellyn and ramil wedding monogram',
+    slug: 'john-and-kaye',
+    coupleNames: 'John & Kaye',
+    shortNames: 'J & K',
+    monogramAlt: 'John and Kaye floral burgundy wedding monogram',
     weddingDate: '2027-05-22T15:00:00+08:00',
   },
   branding: {
@@ -39,7 +39,7 @@ export const ellynramilWedding: WeddingExperience = {
     dressCode: {
       name: 'Garden Formal',
       description: 'We would love to see you in dusty rose, sage, champagne, or warm neutral tones.',
-      colors: ['#B83E6A', '#9D86B8', '#78917D', '#C7A46E'],
+      colors: ['#7A1735', '#9A3F59', '#B78A72', '#C5A36A'],
     },
   },
   chapters: [
@@ -54,12 +54,12 @@ export const ellynramilWedding: WeddingExperience = {
           { label: '2019', title: 'The Beginning', description: 'Two lives crossed at just the right moment, and an ordinary day became the beginning of something extraordinary.' },
           { label: '2020', title: 'Love, From a Distance', description: 'When the world slowed down, their story kept moving through midnight calls, handwritten notes, and Sunday breakfasts over video.' },
           { label: '2023', title: 'A Life in the Little Things', description: 'New jobs, road trips, rescued plants, and ordinary Tuesdays became proof that home was never a place—it was each other.' },
-          { label: '2026', title: 'The Promise', description: 'With full hearts, ellyn and ramil chose each other for every chapter still to come.' },
+          { label: '2026', title: 'The Promise', description: 'With full hearts, John and Kaye chose each other for every chapter still to come.' },
         ],
       }],
     },
   ],
-  gallery: ellynramilGallery.map(({ id, preloadSrc, alt, caption }) => ({ id, src: preloadSrc, alt, caption })),
+  gallery: johnKayeGallery.map(({ id, preloadSrc, alt, caption }) => ({ id, src: preloadSrc, alt, caption })),
   entourage: [
     { id: 'maid-of-honor', name: 'Elena Reyes', role: 'Maid of Honor' },
     { id: 'best-man', name: 'Marco Villanueva', role: 'Best Man' },
@@ -79,7 +79,7 @@ export const ellynramilWedding: WeddingExperience = {
     allowGuestMessage: true,
     questions: [
       { id: 'attendance', label: 'Attendance', type: 'select', required: true, options: [{ label: 'Joyfully accept', value: 'accepted' }, { label: 'Regretfully decline', value: 'declined' }] },
-      { id: 'guest-count', label: 'Number of guests', type: 'select', required: true, options: [{ label: '1 person', value: '1' }, { label: '2 persons', value: '2' }, { label: '3 persons', value: '3' }] },
+      { id: 'guest-count', label: 'Reserved seats', type: 'select', required: true, options: [{ label: 'One seat — named guest only', value: '1' }] },
       { id: 'message', label: 'Wishes for the couple', type: 'textarea' },
     ],
     confirmation: {
@@ -89,6 +89,7 @@ export const ellynramilWedding: WeddingExperience = {
   },
   faqs: [
     { id: 'arrival', question: 'When should I arrive?', answer: 'Please arrive by 2:30 PM. The ceremony will begin promptly at 3:00 PM.' },
+    { id: 'plus-one', question: 'May I bring a plus-one?', answer: 'No. Our celebration is strictly limited to the guests personally named on each invitation. We have reserved one seat especially for you and are unable to accommodate plus-ones, companions, or additional guests.' },
     { id: 'children', question: 'May we bring children?', answer: 'We adore your little ones, but our celebration will be adults-only except for children included in the entourage.' },
     { id: 'transport', question: 'Will transportation be available?', answer: 'A shuttle will leave the reception venue for the church at 2:00 PM and return after the ceremony. Seats must be reserved with your RSVP.' },
     { id: 'photos', question: 'May we take photos?', answer: 'Yes, you are welcome to take photos. We kindly ask that you remain mindful of our official photographer, avoid blocking their view, and allow them to capture the important moments.' },
