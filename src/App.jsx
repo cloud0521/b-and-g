@@ -17,6 +17,7 @@ import receptionVenue from './assets/reception-venue.webp';
 import attireBackground from './assets/attire-bg.webp';
 import leftCurtain from './assets/leftCurtain.webp';
 import rightCurtain from './assets/rightCurtain.webp';
+import biblePrelude from './assets/bible.webp';
 import { johnKayeGallery } from './data/gallery';
 import { useWeddingExperience } from './contexts/WeddingExperienceContext';
 import { isSupabaseConfigured, supabase, weddingSlug } from './lib/supabase';
@@ -24,6 +25,22 @@ import { isSupabaseConfigured, supabase, weddingSlug } from './lib/supabase';
 const ease = [0.16, 1, 0.3, 1];
 const chapters = ['Cover', 'Our Story', 'Wedding Day', 'Album', 'RSVP'];
 const PRENUP_FILM_URL = 'https://www.facebook.com/reel/2128534698083934';
+const imageLoadCache = new Map();
+
+function preloadImage(src) {
+  if (imageLoadCache.has(src)) return imageLoadCache.get(src);
+  const request = new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = async () => {
+      try { await image.decode?.(); } catch { /* The file loaded even if explicit decoding is unavailable. */ }
+      resolve(src);
+    };
+    image.onerror = () => reject(new Error(`Unable to load image: ${src}`));
+    image.src = src;
+  });
+  imageLoadCache.set(src, request);
+  return request;
+}
 
 function Reveal({ children, className = '', delay = 0, amount = 0.25, style }) {
   const reduced = useReducedMotion();
@@ -65,6 +82,10 @@ function FloralAccent({ src, className, delay = 0, flip = false, rotation = 0 })
 function OpeningSequence({ verse, citation, names, onComplete }) {
   const [stage, setStage] = useState('verse');
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    [biblePrelude, leftCurtain, rightCurtain, logo, floralCorner, floralCardBottom].forEach((src) => preloadImage(src).catch(() => undefined));
+  }, []);
 
   useEffect(() => {
     if (stage !== 'verse') return undefined;
@@ -132,19 +153,45 @@ function ChapterHeading({ number, eyebrow, children, light = false }) {
 
 function Album({ active, onChange }) {
   const reduced = useReducedMotion();
+  const albumRef = useRef(null);
   const stripRef = useRef(null);
   const thumbnailRefs = useRef([]);
-  const photo = johnKayeGallery[active];
+  const [displayedActive, setDisplayedActive] = useState(active);
+  const [isVisible, setIsVisible] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const photo = johnKayeGallery[displayedActive];
   const move = (direction) => onChange((active + direction + johnKayeGallery.length) % johnKayeGallery.length);
 
   useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: .12 });
+    if (albumRef.current) observer.observe(albumRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoadError('');
+    preloadImage(johnKayeGallery[active].preloadSrc)
+      .then(() => {
+        if (cancelled) return;
+        setDisplayedActive(active);
+        const previous = (active - 1 + johnKayeGallery.length) % johnKayeGallery.length;
+        const next = (active + 1) % johnKayeGallery.length;
+        [previous, next].forEach((index) => preloadImage(johnKayeGallery[index].preloadSrc).catch(() => undefined));
+      })
+      .catch(() => { if (!cancelled) setLoadError('This photograph could not be loaded. Please choose another frame.'); });
+    return () => { cancelled = true; };
+  }, [active]);
+
+  useEffect(() => {
+    if (!isVisible) return undefined;
     const timer = window.setTimeout(() => onChange((active + 1) % johnKayeGallery.length), 4000);
     return () => window.clearTimeout(timer);
-  }, [active, onChange]);
+  }, [active, isVisible, onChange]);
 
   useEffect(() => {
     const strip = stripRef.current;
-    const thumbnail = thumbnailRefs.current[active];
+    const thumbnail = thumbnailRefs.current[displayedActive];
     if (!strip || !thumbnail) return;
 
     const centeredLeft = thumbnail.offsetLeft - ((strip.clientWidth - thumbnail.offsetWidth) / 2);
@@ -153,10 +200,10 @@ function Album({ active, onChange }) {
       left: Math.max(0, Math.min(centeredLeft, maxLeft)),
       behavior: reduced ? 'auto' : 'smooth',
     });
-  }, [active, reduced]);
+  }, [displayedActive, reduced]);
 
   return (
-    <div className="album" role="region" aria-roledescription="carousel" aria-label="John and Kaye's wedding album" tabIndex={0} onKeyDown={(event) => { if (event.key === 'ArrowLeft') move(-1); if (event.key === 'ArrowRight') move(1); }}>
+    <div ref={albumRef} className="album" role="region" aria-roledescription="carousel" aria-label="John and Kaye's wedding album" tabIndex={0} onKeyDown={(event) => { if (event.key === 'ArrowLeft') move(-1); if (event.key === 'ArrowRight') move(1); }}>
       <div className="album-stage">
         <AnimatePresence initial={false} mode="wait">
           <motion.img key={`floral-top-${photo.id}`} src={floralWedding} alt="" aria-hidden="true" className="floral-accent album-floral album-floral--top" initial={{ opacity: 0, scale: reduced ? 1 : .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .97 }} transition={{ duration: reduced ? .1 : .32, ease }} />
@@ -166,15 +213,16 @@ function Album({ active, onChange }) {
         </AnimatePresence>
         <AnimatePresence initial={false} mode="wait">
           <motion.figure key={photo.id} initial={{ opacity: 0, scale: reduced ? 1 : 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : 0.985 }} transition={{ duration: reduced ? 0.1 : 0.32, ease }}>
-            <img src={photo.preloadSrc} alt={photo.alt} loading={active < 2 ? 'eager' : 'lazy'} />
-            <figcaption><span>{String(active + 1).padStart(2, '0')}</span><p>{photo.caption}</p></figcaption>
+            <img src={photo.preloadSrc} alt={photo.alt} loading="eager" fetchPriority="high" />
+            <figcaption><span>{String(displayedActive + 1).padStart(2, '0')}</span><p>{photo.caption}</p></figcaption>
           </motion.figure>
         </AnimatePresence>
+        {loadError && <div className="album-load-error" role="status">{loadError}</div>}
         <button type="button" onClick={() => move(-1)} className="album-arrow album-arrow--left" aria-label="Previous photograph"><ArrowLeft /></button>
         <button type="button" onClick={() => move(1)} className="album-arrow album-arrow--right" aria-label="Next photograph"><ArrowRight /></button>
       </div>
       <div ref={stripRef} className="album-strip" aria-label="Choose a photograph">
-        {johnKayeGallery.map((item, index) => <button key={item.id} ref={(element) => { thumbnailRefs.current[index] = element; }} type="button" className={index === active ? 'is-active' : ''} onClick={() => onChange(index)} aria-label={`View ${item.caption}`} aria-current={index === active ? 'true' : undefined}><img src={item.preloadSrc} alt="" loading="lazy" /></button>)}
+        {johnKayeGallery.map((item, index) => <button key={item.id} ref={(element) => { thumbnailRefs.current[index] = element; }} type="button" className={index === displayedActive ? 'is-active' : ''} onClick={() => onChange(index)} aria-label={`View ${item.caption}`} aria-current={index === displayedActive ? 'true' : undefined}><img src={item.preloadSrc} alt="" loading="lazy" /></button>)}
       </div>
     </div>
   );
