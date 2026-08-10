@@ -8,7 +8,6 @@ import storyPortrait from './assets/john-kaye/a7.webp';
 import storyDetail from './assets/john-kaye/a9.webp';
 import promisePortrait from './assets/john-kaye/a11.webp';
 import floralCorner from './assets/john-kaye/florals/s7.webp';
-import floralDivider from './assets/john-kaye/florals/s6.webp';
 import floralCenter from './assets/john-kaye/florals/s2.webp';
 import floralWedding from './assets/john-kaye/florals/s5.webp';
 import floralCardBottom from './assets/john-kaye/florals/s9.webp';
