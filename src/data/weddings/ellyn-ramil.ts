@@ -1,12 +1,12 @@
 import type { WeddingExperience } from '../../types/wedding';
-import { johnKayeGallery } from '../gallery';
+import { EllynRamilGallery } from '../gallery';
 
-export const johnKayeWedding: WeddingExperience = {
+export const EllynRamilWedding: WeddingExperience = {
   identity: {
-    slug: 'john-and-kaye',
-    coupleNames: 'John & Kaye',
-    shortNames: 'J & K',
-    monogramAlt: 'John and Kaye floral burgundy wedding monogram',
+    slug: 'ellyn-and-ramil',
+    coupleNames: 'Ellyn & Ramil',
+    shortNames: 'E & R',
+    monogramAlt: 'Ellyn and Ramil floral burgundy wedding monogram',
     weddingDate: '2027-05-22T15:00:00+08:00',
   },
   branding: {
@@ -54,12 +54,12 @@ export const johnKayeWedding: WeddingExperience = {
           { label: '2019', title: 'The Beginning', description: 'Two lives crossed at just the right moment, and an ordinary day became the beginning of something extraordinary.' },
           { label: '2020', title: 'Love, From a Distance', description: 'When the world slowed down, their story kept moving through midnight calls, handwritten notes, and Sunday breakfasts over video.' },
           { label: '2023', title: 'A Life in the Little Things', description: 'New jobs, road trips, rescued plants, and ordinary Tuesdays became proof that home was never a place—it was each other.' },
-          { label: '2026', title: 'The Promise', description: 'With full hearts, John and Kaye chose each other for every chapter still to come.' },
+          { label: '2026', title: 'The Promise', description: 'With full hearts, Ellyn and Ramil chose each other for every chapter still to come.' },
         ],
       }],
     },
   ],
-  gallery: johnKayeGallery.map(({ id, preloadSrc, alt, caption }) => ({ id, src: preloadSrc, alt, caption })),
+  gallery: EllynRamilGallery.map(({ id, preloadSrc, alt, caption }) => ({ id, src: preloadSrc, alt, caption })),
   entourage: [
     { id: 'maid-of-honor', name: 'Elena Reyes', role: 'Maid of Honor' },
     { id: 'best-man', name: 'Marco Villanueva', role: 'Best Man' },

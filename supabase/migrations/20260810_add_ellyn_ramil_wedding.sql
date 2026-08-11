@@ -20,4 +20,3 @@ set couple_names = excluded.couple_names,
     template_id = excluded.template_id,
     status = excluded.status,
     updated_at = now();
-
