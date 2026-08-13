@@ -8,7 +8,7 @@ insert into public.weddings (
   template_id,
   status
 ) values (
-  'ellyn-and-ramil',
+  'ellyn-and-ramil2',
   'Ellyn & Ramil',
   '2027-05-22T15:00:00+08:00'::timestamptz,
   'elegant-floral',

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Clock3, ExternalLink, Gift, MapPin, Music2, Pause, Play, Send } from 'lucide-react';
 
 import logo from './assets/ellyn-ramil/logo.webp';
+import curtainLogo from './assets/ellyn-ramil/curtain-logo.webp';
 import hero from './assets/ellyn-ramil/m2.webp';
 import storyPortrait from './assets/ellyn-ramil/a7.webp';
 import storyDetail from './assets/ellyn-ramil/a9.webp';
@@ -114,8 +115,11 @@ function OpeningSequence({ verse, citation, names, onOpen, onComplete }) {
       {stage === 'seal' && (
         <motion.section key="seal" className="opening opening--curtain" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }} transition={{ duration: reduced ? .1 : .65 }}>
           <button type="button" className="curtain-entrance" onClick={openSeal} aria-label={`Open ${names}'s private invitation`}>
-            <img src={leftCurtain} alt="" aria-hidden="true" />
-            <img src={rightCurtain} alt="" aria-hidden="true" />
+            <img className="curtain-panel" src={leftCurtain} alt="" aria-hidden="true" />
+            <img className="curtain-panel" src={rightCurtain} alt="" aria-hidden="true" />
+            <span className="curtain-logo-button" aria-hidden="true">
+              <img src={curtainLogo} alt="" />
+            </span>
           </button>
         </motion.section>
       )}
