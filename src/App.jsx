@@ -1,31 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import monogramLogo from './logo.webp';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Clock3, ExternalLink, Gift, MapPin, Music2, Pause, Play, Send } from 'lucide-react';
 
-import logo from './assets/ellyn-ramil/logo.webp';
-import curtainLogo from './assets/ellyn-ramil/curtain-logo.webp';
-import hero from './assets/ellyn-ramil/m2.webp';
-import storyPortrait from './assets/ellyn-ramil/a7.webp';
-import storyDetail from './assets/ellyn-ramil/a9.webp';
-import promisePortrait from './assets/ellyn-ramil/a11.webp';
-import floralCorner from './assets/ellyn-ramil/florals/s7.webp';
-import floralCenter from './assets/ellyn-ramil/florals/s2.webp';
-import floralWedding from './assets/ellyn-ramil/florals/s5.webp';
-import floralCardBottom from './assets/ellyn-ramil/florals/s9.webp';
-import churchVenue from './assets/church-venue.webp';
-import receptionVenue from './assets/reception-venue.webp';
-import attireBackground from './assets/attire-bg.webp';
-import leftCurtain from './assets/leftCurtain.webp';
-import rightCurtain from './assets/rightCurtain.webp';
-import biblePrelude from './assets/bible.webp';
-import colorPalette from './assets/r-to-g.webp';
-import { EllynRamilGallery } from './data/gallery';
 import { useWeddingExperience } from './contexts/WeddingExperienceContext';
 import { isSupabaseConfigured, supabase, weddingSlug } from './lib/supabase';
 
 const ease = [0.16, 1, 0.3, 1];
-const chapters = ['Cover', 'Our Story', 'Wedding Day', 'Album', 'RSVP'];
-const PRENUP_FILM_URL = 'https://www.facebook.com/reel/2128534698083934';
 const imageLoadCache = new Map();
 
 function preloadImage(src) {
@@ -74,19 +55,25 @@ function FloralAccent({ src, className, delay = 0, flip = false, rotation = 0 })
         x: reduced ? 0 : flip ? 18 : -18 
       }}
       whileInView={{ opacity: 1, scale: 1, rotate: rotation, x: 0 }}
-      viewport={{ once: true, amount: .25 }}
+      viewport={{ once: false, amount: .25, margin: '-4% 0px -4% 0px' }}
       transition={{ duration: reduced ? .15 : 1.15, delay, ease }}
     />
   );
 }
 
-function OpeningSequence({ verse, citation, names, onOpen, onComplete }) {
+function Monogram({ initials, className = '' }) {
+  const [first = 'B', second = 'G'] = initials.split(/\s*&\s*/);
+  return <span className={`sample-monogram ${className}`} role="img" aria-label={`${first} and ${second} wedding logo`}><img src={monogramLogo} alt="" aria-hidden="true" /></span>;
+}
+
+function OpeningSequence({ verse, citation, names, initials, familyLine, revealLine, assets, onOpen, onComplete }) {
   const [stage, setStage] = useState('verse');
+  const [openingFirstName, openingSecondName] = names.split(/\s*♡\s*/);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    [biblePrelude, leftCurtain, rightCurtain, logo, floralCorner, floralCardBottom].forEach((src) => preloadImage(src).catch(() => undefined));
-  }, []);
+    [assets.biblePrelude, assets.leftCurtain, assets.rightCurtain, assets.florals.corner, assets.florals.cardBottom].forEach((src) => preloadImage(src).catch(() => undefined));
+  }, [assets]);
 
   useEffect(() => {
     if (stage !== 'verse') return undefined;
@@ -115,10 +102,13 @@ function OpeningSequence({ verse, citation, names, onOpen, onComplete }) {
       {stage === 'seal' && (
         <motion.section key="seal" className="opening opening--curtain" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }} transition={{ duration: reduced ? .1 : .65 }}>
           <button type="button" className="curtain-entrance" onClick={openSeal} aria-label={`Open ${names}'s private invitation`}>
-            <img className="curtain-panel" src={leftCurtain} alt="" aria-hidden="true" />
-            <img className="curtain-panel" src={rightCurtain} alt="" aria-hidden="true" />
-            <span className="curtain-logo-button" aria-hidden="true">
-              <img src={curtainLogo} alt="" />
+            <img className="curtain-panel" src={assets.leftCurtain} alt="" aria-hidden="true" />
+            <img className="curtain-panel" src={assets.rightCurtain} alt="" aria-hidden="true" />
+            <span className="curtain-copy" aria-hidden="true">
+              <span className="curtain-kicker">A private invitation</span>
+              <span className="curtain-names"><span>{openingFirstName}</span><i aria-hidden="true">♡</i><span>{openingSecondName}</span></span>
+              <span className="curtain-logo-button"><Monogram initials={initials} className="sample-monogram--curtain" /></span>
+              <span className="curtain-hint">Tap seal to open</span>
             </span>
           </button>
         </motion.section>
@@ -128,18 +118,18 @@ function OpeningSequence({ verse, citation, names, onOpen, onComplete }) {
         <motion.section key="opening" className="opening opening--paper" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .992, filter: reduced ? 'none' : 'blur(10px)' }} transition={{ duration: reduced ? .15 : 1.5, ease }}>
           <div className="paper-grain" />
           <motion.div className="invitation-card" initial={{ scale: reduced ? 1 : .98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: reduced ? .15 : 1.3, delay: reduced ? 0 : .08, ease: [0.22, 1, 0.36, 1] }}>
-            <motion.img src={floralCorner} alt="" aria-hidden="true" className="card-floral card-floral--top" initial={{ opacity: 0, x: -24, y: -18, scale: .82 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 1.15, delay: .45, ease }} />
-            <motion.img src={floralCardBottom} alt="" aria-hidden="true" className="card-floral card-floral--bottom" rotate={90} initial={{ opacity: 0, x: 24, y: 18, scale: .82 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 1.15, delay: .8, ease }} />
+            <motion.img src={assets.florals.corner} alt="" aria-hidden="true" className="card-floral card-floral--top" initial={{ opacity: 0, x: -24, y: -18, scale: .82 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 1.15, delay: .45, ease }} />
+            <motion.img src={assets.florals.cardBottom} alt="" aria-hidden="true" className="card-floral card-floral--bottom" rotate={90} initial={{ opacity: 0, x: 24, y: 18, scale: .82 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 1.15, delay: .8, ease }} />
             <motion.div className="monogram-aura" initial={{ opacity: 0, scale: .72 }} animate={{ opacity: [0, .22, .12, 0], scale: [.72, 1.04, 1.12, 1.2] }} transition={{ duration: 2.5, delay: 1.15, times: [0, .32, .7, 1], ease: 'easeOut' }} />
             <motion.div className="foil-sweep" initial={{ x: '-150%', opacity: 0 }} animate={{ x: '190%', opacity: [0, 1, 1, 0] }} transition={{ duration: 1.5, delay: 1.15, times: [0, .16, .78, 1], ease: 'easeInOut' }} />
-            <motion.img src={logo} alt={`${names} monogram`} initial={{ opacity: .1, filter: 'drop-shadow(0 0 0 rgba(247,232,180,0))' }} animate={{ opacity: [0.1, 1, 1, 1], filter: ['drop-shadow(0 0 0 rgba(247,232,180,0))', 'drop-shadow(0 0 20px rgba(247,232,180,.72))', 'drop-shadow(0 0 10px rgba(200,169,106,.38))', 'drop-shadow(0 3px 9px rgba(200,169,106,.28))'] }} transition={{ duration: 2.8, delay: .95, times: [0, .35, .72, 1], ease: 'easeInOut' }} />
-            <motion.p initial={{ opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: 3.05, ease }}>Together with their families</motion.p>
+            <motion.div initial={{ opacity: .1, filter: 'drop-shadow(0 0 0 rgba(247,232,180,0))' }} animate={{ opacity: [0.1, 1, 1, 1], filter: ['drop-shadow(0 0 0 rgba(247,232,180,0))', 'drop-shadow(0 0 20px rgba(247,232,180,.72))', 'drop-shadow(0 0 10px rgba(200,169,106,.38))', 'drop-shadow(0 3px 9px rgba(200,169,106,.28))'] }} transition={{ duration: 2.8, delay: .95, times: [0, .35, .72, 1], ease: 'easeInOut' }}><Monogram initials={initials} className="sample-monogram--opening" /></motion.div>
+            <motion.p initial={{ opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: 3.05, ease }}>{familyLine}</motion.p>
             <motion.h2 initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .9, delay: 3.45, ease }}>{names}</motion.h2>
-            <motion.span className="reveal-hold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6, delay: 4.25 }}>Our story awaits</motion.span>
+            <motion.span className="reveal-hold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .6, delay: 4.25 }}>{revealLine}</motion.span>
           </motion.div>
           <div className="curtain-opening" aria-hidden="true">
-            <motion.img className="curtain-door curtain-door--left" src={leftCurtain} alt="" initial={{ rotateY: 0, opacity: 1, filter: 'brightness(1)' }} animate={{ rotateY: reduced ? 90 : [0, 58, 82, 88], opacity: reduced ? 0 : [1, .38, 0, 0], filter: reduced ? 'brightness(.82)' : ['brightness(1)', 'brightness(.86)', 'brightness(.76)', 'brightness(.76)'] }} transition={{ duration: reduced ? .2 : 1.6, times: reduced ? undefined : [0, .46, .78, 1], ease: [0.22, 1, 0.36, 1] }} />
-            <motion.img className="curtain-door curtain-door--right" src={rightCurtain} alt="" initial={{ rotateY: 0, opacity: 1, filter: 'brightness(1)' }} animate={{ rotateY: reduced ? -90 : [0, -58, -82, -88], opacity: reduced ? 0 : [1, .38, 0, 0], filter: reduced ? 'brightness(.82)' : ['brightness(1)', 'brightness(.86)', 'brightness(.76)', 'brightness(.76)'] }} transition={{ duration: reduced ? .2 : 1.6, times: reduced ? undefined : [0, .46, .78, 1], ease: [0.22, 1, 0.36, 1] }} />
+            <motion.img className="curtain-door curtain-door--left" src={assets.leftCurtain} alt="" initial={{ rotateY: 0, opacity: 1, filter: 'brightness(1)' }} animate={{ rotateY: reduced ? 90 : [0, 58, 82, 88], opacity: reduced ? 0 : [1, .38, 0, 0], filter: reduced ? 'brightness(.82)' : ['brightness(1)', 'brightness(.86)', 'brightness(.76)', 'brightness(.76)'] }} transition={{ duration: reduced ? .2 : 1.6, times: reduced ? undefined : [0, .46, .78, 1], ease: [0.22, 1, 0.36, 1] }} />
+            <motion.img className="curtain-door curtain-door--right" src={assets.rightCurtain} alt="" initial={{ rotateY: 0, opacity: 1, filter: 'brightness(1)' }} animate={{ rotateY: reduced ? -90 : [0, -58, -82, -88], opacity: reduced ? 0 : [1, .38, 0, 0], filter: reduced ? 'brightness(.82)' : ['brightness(1)', 'brightness(.86)', 'brightness(.76)', 'brightness(.76)'] }} transition={{ duration: reduced ? .2 : 1.6, times: reduced ? undefined : [0, .46, .78, 1], ease: [0.22, 1, 0.36, 1] }} />
           </div>
         </motion.section>
       )}
@@ -156,7 +146,7 @@ function ChapterHeading({ number, eyebrow, children, light = false }) {
   );
 }
 
-function Album({ active, onChange, coupleNames }) {
+function Album({ active, onChange, coupleNames, gallery, floral }) {
   const reduced = useReducedMotion();
   const albumRef = useRef(null);
   const stripRef = useRef(null);
@@ -164,8 +154,8 @@ function Album({ active, onChange, coupleNames }) {
   const [displayedActive, setDisplayedActive] = useState(active);
   const [isVisible, setIsVisible] = useState(false);
   const [loadError, setLoadError] = useState('');
-  const photo = EllynRamilGallery[displayedActive];
-  const move = (direction) => onChange((active + direction + EllynRamilGallery.length) % EllynRamilGallery.length);
+  const photo = gallery[displayedActive];
+  const move = (direction) => onChange((active + direction + gallery.length) % gallery.length);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: .12 });
@@ -176,23 +166,23 @@ function Album({ active, onChange, coupleNames }) {
   useEffect(() => {
     let cancelled = false;
     setLoadError('');
-    preloadImage(EllynRamilGallery[active].preloadSrc)
+    preloadImage(gallery[active].src)
       .then(() => {
         if (cancelled) return;
         setDisplayedActive(active);
-        const previous = (active - 1 + EllynRamilGallery.length) % EllynRamilGallery.length;
-        const next = (active + 1) % EllynRamilGallery.length;
-        [previous, next].forEach((index) => preloadImage(EllynRamilGallery[index].preloadSrc).catch(() => undefined));
+        const previous = (active - 1 + gallery.length) % gallery.length;
+        const next = (active + 1) % gallery.length;
+        [previous, next].forEach((index) => preloadImage(gallery[index].src).catch(() => undefined));
       })
       .catch(() => { if (!cancelled) setLoadError('This photograph could not be loaded. Please choose another frame.'); });
     return () => { cancelled = true; };
-  }, [active]);
+  }, [active, gallery]);
 
   useEffect(() => {
     if (!isVisible) return undefined;
-    const timer = window.setTimeout(() => onChange((active + 1) % EllynRamilGallery.length), 4000);
+    const timer = window.setTimeout(() => onChange((active + 1) % gallery.length), 4000);
     return () => window.clearTimeout(timer);
-  }, [active, isVisible, onChange]);
+  }, [active, gallery.length, isVisible, onChange]);
 
   useEffect(() => {
     const strip = stripRef.current;
@@ -211,14 +201,14 @@ function Album({ active, onChange, coupleNames }) {
     <div ref={albumRef} className="album" role="region" aria-roledescription="carousel" aria-label={`${coupleNames}'s wedding album`} tabIndex={0} onKeyDown={(event) => { if (event.key === 'ArrowLeft') move(-1); if (event.key === 'ArrowRight') move(1); }}>
       <div className="album-stage">
         <AnimatePresence initial={false} mode="wait">
-          <motion.img key={`floral-top-${photo.id}`} src={floralWedding} alt="" aria-hidden="true" className="floral-accent album-floral album-floral--top" initial={{ opacity: 0, scale: reduced ? 1 : .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .97 }} transition={{ duration: reduced ? .1 : .32, ease }} />
+          <motion.img key={`floral-top-${photo.id}`} src={floral} alt="" aria-hidden="true" className="floral-accent album-floral album-floral--top" initial={{ opacity: 0, scale: reduced ? 1 : .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .97 }} transition={{ duration: reduced ? .1 : .32, ease }} />
         </AnimatePresence>
         <AnimatePresence initial={false} mode="wait">
-          <motion.img key={`floral-bottom-${photo.id}`} src={floralWedding} alt="" aria-hidden="true" className="floral-accent album-floral album-floral--bottom" initial={{ opacity: 0, scale: reduced ? 1 : .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .97 }} transition={{ duration: reduced ? .1 : .32, ease }} />
+          <motion.img key={`floral-bottom-${photo.id}`} src={floral} alt="" aria-hidden="true" className="floral-accent album-floral album-floral--bottom" initial={{ opacity: 0, scale: reduced ? 1 : .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : .97 }} transition={{ duration: reduced ? .1 : .32, ease }} />
         </AnimatePresence>
         <AnimatePresence initial={false} mode="wait">
           <motion.figure key={photo.id} initial={{ opacity: 0, scale: reduced ? 1 : 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : 0.985 }} transition={{ duration: reduced ? 0.1 : 0.32, ease }}>
-            <img src={photo.preloadSrc} alt={photo.alt} loading="eager" fetchPriority="high" />
+            <img src={photo.src} alt={photo.alt} loading="eager" fetchPriority="high" />
             <figcaption><span>{String(displayedActive + 1).padStart(2, '0')}</span><p>{photo.caption}</p></figcaption>
           </motion.figure>
         </AnimatePresence>
@@ -227,7 +217,7 @@ function Album({ active, onChange, coupleNames }) {
         <button type="button" onClick={() => move(1)} className="album-arrow album-arrow--right" aria-label="Next photograph"><ArrowRight /></button>
       </div>
       <div ref={stripRef} className="album-strip" aria-label="Choose a photograph">
-        {EllynRamilGallery.map((item, index) => <button key={item.id} ref={(element) => { thumbnailRefs.current[index] = element; }} type="button" className={index === displayedActive ? 'is-active' : ''} onClick={() => onChange(index)} aria-label={`View ${item.caption}`} aria-current={index === displayedActive ? 'true' : undefined}><img src={item.preloadSrc} alt="" loading="lazy" /></button>)}
+        {gallery.map((item, index) => <button key={item.id} ref={(element) => { thumbnailRefs.current[index] = element; }} type="button" className={index === displayedActive ? 'is-active' : ''} onClick={() => onChange(index)} aria-label={`View ${item.caption || `photograph ${index + 1}`}`} aria-current={index === displayedActive ? 'true' : undefined}><img src={item.src} alt="" loading="lazy" /></button>)}
       </div>
     </div>
   );
@@ -235,27 +225,38 @@ function Album({ active, onChange, coupleNames }) {
 
 export default function App() {
   const experience = useWeddingExperience();
-  const { identity, opening, schedule, gifts, faqs, branding } = experience;
+  const { identity, opening, assets, copy, schedule, gallery, gifts = [], faqs = [], branding, rsvp } = experience;
   const [partnerOne, partnerTwo] = identity.coupleNames.split(/\s*&\s*/);
+  const displayNames = `${partnerOne} ♡ ${partnerTwo}`;
   const [initialOne, initialTwo] = identity.shortNames.split(/\s*&\s*/);
   const reduced = useReducedMotion();
   const [entered, setEntered] = useState(false);
   const [music, setMusic] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
   const [activePhoto, setActivePhoto] = useState(0);
+  const [logoCelebrating, setLogoCelebrating] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [rsvpError, setRsvpError] = useState('');
-  const [form, setForm] = useState({ name: '', attendance: 'yes', guests: '1', message: '' });
+  const attendanceOptions = rsvp.questions.find((question) => question.id === 'attendance')?.options || [];
+  const seatOptions = rsvp.questions.find((question) => question.id === 'guest-count')?.options || [];
+  const [form, setForm] = useState({ name: '', attendance: attendanceOptions[0]?.value || 'yes', guests: seatOptions[0]?.value || String(rsvp.defaultReservedSeats), message: '' });
   const [remaining, setRemaining] = useState(() => Math.max(0, new Date(identity.weddingDate).getTime() - Date.now()));
+  const navigationChapters = useMemo(() => [
+    { label: 'Cover', target: 0 },
+    copy.story && assets.storyPortrait ? { label: copy.story.title, target: 1 } : null,
+    { label: 'Wedding Day', target: 2 },
+    gallery.length > 0 ? { label: 'Album', target: 3 } : null,
+    { label: 'RSVP', target: 4 },
+  ].filter(Boolean), [assets.storyPortrait, copy.story, gallery.length]);
   const audioRef = useRef(null);
   const mainRef = useRef(null);
 
   useEffect(() => {
-    const audio = new Audio(opening.musicSrc || '/bg-music.mp3');
+    const audio = new Audio(opening.musicSrc || '/bg-music.mp3?v=20260815');
     audio.loop = true;
-    audio.preload = 'auto';
+    audio.preload = 'metadata';
     audio.volume = 0.35;
     audioRef.current = audio;
     return () => {
@@ -326,108 +327,118 @@ export default function App() {
     }
   };
 
-  if (!entered) return <OpeningSequence verse={opening.verse} citation={opening.citation} names={identity.coupleNames} onOpen={startOpeningMusic} onComplete={() => setEntered(true)} />;
+  if (!entered) return <OpeningSequence verse={opening.verse} citation={opening.citation} names={displayNames} initials={identity.shortNames} familyLine={opening.familyLine} revealLine={opening.revealLine} assets={assets} onOpen={startOpeningMusic} onComplete={() => setEntered(true)} />;
 
   return (
     <div className="experience-shell">
       <header className="experience-nav">
         <button type="button" className="nav-mark" onClick={() => mainRef.current?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>{initialOne}<span>&amp;</span>{initialTwo}</button>
-        <nav aria-label="Invitation chapters">{chapters.map((label, index) => <button key={label} type="button" className={index === activeChapter ? 'is-active' : ''} onClick={() => document.querySelector(`[data-chapter="${index}"]`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })}><i /> <span>{label}</span></button>)}</nav>
+        <nav aria-label="Invitation chapters">{navigationChapters.map(({ label, target }) => <button key={target} type="button" className={target === activeChapter ? 'is-active' : ''} onClick={() => document.querySelector(`[data-chapter="${target}"]`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })}><i /> <span>{label}</span></button>)}</nav>
         <button type="button" className="music-button" onClick={toggleMusic} aria-label={music ? 'Pause music' : 'Play music'}>{music ? <Pause /> : <Music2 />}</button>
       </header>
 
       <main ref={mainRef} className="experience-main">
-        <section data-chapter="0" className="cover-chapter">
-          <motion.img src={hero} alt={`${identity.coupleNames} smiling together`} className="cover-image" initial={{ scale: reduced ? 1 : 1.08, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ scale: { duration: reduced ? .1 : 7, ease: 'easeOut' }, opacity: { duration: reduced ? .1 : 1.6, ease } }} />
+        <section data-chapter="0" className={`cover-chapter${logoCelebrating ? ' logo-is-focused' : ''}`}>
+          <motion.img src={assets.hero} alt={`${displayNames} together`} className="cover-image" initial={{ scale: reduced ? 1 : 1.08, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ scale: { duration: reduced ? .1 : 7, ease: 'easeOut' }, opacity: { duration: reduced ? .1 : 1.6, ease } }} />
           <div className="cover-veil" />
           <motion.div className="cover-copy" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.3, ease }}>
-            <p>Together, always</p>
-            <img src={logo} alt={identity.monogramAlt} />
-            <h1><span>{partnerOne}</span><i>&amp;</i><span>{partnerTwo}</span></h1>
+            <p>{copy.coverKicker}</p>
+            <motion.button
+              type="button"
+              className="cover-logo-button"
+              aria-label={`Animate ${displayNames} wedding logo`}
+              onClick={() => { if (!logoCelebrating) setLogoCelebrating(true); }}
+              animate={logoCelebrating && !reduced ? { scale: [1, 1.9, 1.9, 1], y: [0, 18, 18, 0] } : { scale: 1, y: 0 }}
+              transition={{ duration: reduced ? 0.15 : 2, times: [0, .25, .72, 1], ease }}
+              onAnimationComplete={() => setLogoCelebrating(false)}
+            >
+              <Monogram initials={identity.shortNames} className="sample-monogram--cover" />
+            </motion.button>
+            <h1 aria-label={displayNames}><span className="cover-name--first">{partnerOne}</span><motion.i className="cover-name-heart" aria-hidden="true" animate={reduced ? undefined : { scale: [1, 1.2, 1], opacity: [.78, 1, .78] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}>♡</motion.i><span className="cover-name--second">{partnerTwo}</span></h1>
             <div className="cover-date">{new Intl.DateTimeFormat('en-PH', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila' }).format(new Date(identity.weddingDate))}</div>
           </motion.div>
           <div className="countdown">{countdown.map(([label, value]) => <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}</div>
-          <button type="button" className="scroll-cue" onClick={() => document.querySelector('[data-chapter="1"]')?.scrollIntoView({ behavior: 'smooth' })}><span>Begin our story</span><ArrowDown /></button>
+          <button type="button" className="scroll-cue" onClick={() => document.querySelector('[data-chapter="1"]')?.scrollIntoView({ behavior: 'smooth' })}><span>{copy.scrollCue}</span><ArrowDown /></button>
         </section>
 
-        <section data-chapter="1" className="story-chapter page-section">
-          <Reveal><ChapterHeading number={1} eyebrow="The beautiful ordinary">Our Love Story</ChapterHeading></Reveal>
+        {copy.story && assets.storyPortrait && <section data-chapter="1" className="story-chapter page-section">
+          <Reveal><ChapterHeading number={1} eyebrow={copy.story.eyebrow}>{copy.story.title}</ChapterHeading></Reveal>
           <div className="story-editorial">
-            <Reveal className="story-lead"><p className="story-kicker">Some love stories arrive quietly.</p><h3>Ours grew in laughter, purpose, and the simple joy of choosing each other.</h3><p>Between meaningful work, bright afternoons, and unguarded laughter, Ellyn and Ramil discovered that the best kind of love feels both extraordinary and wonderfully familiar.</p></Reveal>
-            <Reveal className="story-photo story-photo--large" delay={0.08}><img src={storyPortrait} alt="Ellyn and Ramil laughing in the garden" /><span>Where joy found us</span></Reveal>
-            <Reveal className="story-quote" delay={0.18}><blockquote>“Home became less of a place, and more of a person.”</blockquote><div className="flourish">{identity.shortNames}</div></Reveal>
+            <Reveal className="story-lead"><p className="story-kicker">{copy.story.kicker}</p><h3>{copy.story.heading}</h3><p>{copy.story.text}</p></Reveal>
+            <Reveal className="story-photo story-photo--large" delay={0.08}><img src={assets.storyPortrait} alt={copy.story.photoAlt || `${displayNames} together`} />{copy.story.photoCaption && <span>{copy.story.photoCaption}</span>}</Reveal>
+            {copy.story.quote && <Reveal className="story-quote" delay={0.18}><blockquote>“{copy.story.quote}”</blockquote><div className="flourish">{identity.shortNames}</div></Reveal>}
           </div>
-        </section>
+        </section>}
 
-        <section className="promise-chapter">
-          <motion.img src={promisePortrait} alt={`${identity.coupleNames} embracing beside the lake`} initial={{ scale: reduced ? 1 : 1.055, opacity: .72 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduced ? .15 : 1.35, ease }} />
+        {copy.promise && assets.promisePortrait && <section className="promise-chapter">
+          <motion.img src={assets.promisePortrait} alt={copy.promise.photoAlt || `${displayNames} together`} initial={{ scale: reduced ? 1 : 1.055, opacity: .72 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduced ? .15 : 1.35, ease }} />
           <div className="promise-overlay" />
-          <Reveal className="promise-copy"><p>The next chapter</p><h2>The promise<br />of forever.</h2><span>With full hearts, we invite you to witness ours.</span></Reveal>
-        </section>
+          <Reveal className="promise-copy"><p>{copy.promise.eyebrow}</p><h2>{copy.promise.title.split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h2><span>{copy.promise.text}</span></Reveal>
+        </section>}
 
         <section data-chapter="2" className="details-chapter page-section">
           <div className="save-date-card">
-            <FloralAccent src={floralWedding} className="floral-details floral-details--top" flip />
-            <FloralAccent src={floralWedding} className="floral-details floral-details--bottom" delay={0.15} />
+            <FloralAccent src={assets.florals.wedding} className="floral-details floral-details--top" flip />
+            <FloralAccent src={assets.florals.wedding} className="floral-details floral-details--bottom" delay={0.15} />
             <Reveal><ChapterHeading number={2} eyebrow="Save the date">Wedding Day</ChapterHeading></Reveal>
             <Reveal className="date-statement" amount={0.45}><span>{new Intl.DateTimeFormat('en-PH', { weekday: 'long', timeZone: 'Asia/Manila' }).format(new Date(identity.weddingDate))}</span><strong>{new Intl.DateTimeFormat('en-PH', { day: '2-digit', timeZone: 'Asia/Manila' }).format(new Date(identity.weddingDate))}</strong><div>{new Intl.DateTimeFormat('en-PH', { month: 'long', year: 'numeric', timeZone: 'Asia/Manila' }).format(new Date(identity.weddingDate))}</div></Reveal>
           </div>
           <div className="venue-stories">
             {[schedule.ceremony, schedule.reception].map((event, index) => <Reveal key={event.title} className={`venue-story venue-story--${index ? 'reception' : 'ceremony'}`} delay={index * 0.1}>
-              <div className="venue-photo"><img src={index ? receptionVenue : churchVenue} alt={`${event.venue} — ${event.title.toLowerCase()} venue`} /><span>0{index + 1}</span></div>
-              <div className="venue-copy"><p>{event.title}</p><h3>{event.venue}</h3><div className="venue-rule" /><div className="event-meta"><span><Clock3 />{event.timeLabel}</span><span><MapPin />{event.address}</span></div><a href={event.mapUrl} target="_blank" rel="noreferrer">View location <ArrowRight /></a></div>
+              <div className="venue-photo"><img src={index ? assets.receptionVenue : assets.ceremonyVenue} alt={`${event.venue} — ${event.title.toLowerCase()} venue`} /><span>0{index + 1}</span></div>
+              <div className="venue-copy"><p>{event.title}</p><h3>{event.venue}</h3><div className="venue-rule" /><div className="event-meta"><span><Clock3 />{event.timeLabel}</span><span><MapPin />{event.address}</span></div>{event.mapUrl && <a href={event.mapUrl} target="_blank" rel="noreferrer">View location <ArrowRight /></a>}</div>
             </Reveal>)}
           </div>
-          <Reveal className="attire-card" style={{ backgroundImage: `linear-gradient(rgba(43, 5, 19, .12), rgba(43, 5, 19, .12)), url(${attireBackground})` }}>
+          <Reveal className="attire-card" style={assets.attireBackground ? { backgroundImage: `linear-gradient(rgba(43, 5, 19, .12), rgba(43, 5, 19, .12)), url(${assets.attireBackground})` } : undefined}>
             <div className="attire-heading"><p>What to wear</p><h3>{schedule.dressCode.name}</h3><span>A note for our cherished guests</span></div>
-            <div className="attire-guidance"><p>{schedule.dressCode.description}</p><div className="swatches" aria-label="Suggested attire colors"><img src={colorPalette} alt="" /></div><small>Kindly reserve white for the bride.</small></div>
+            <div className="attire-guidance"><p>{schedule.dressCode.description}</p>{assets.attirePalette && <div className="swatches" aria-label={`Suggested attire colors: ${schedule.dressCode.colors.join(', ')}`}><img src={assets.attirePalette} alt="" /></div>}<small>{copy.attireNote}</small></div>
           </Reveal>
         
         </section>
 
-        <section data-chapter="3" className="album-chapter page-section">
-          <Reveal><ChapterHeading number={3} eyebrow="Captured in between">The Gallery</ChapterHeading></Reveal>
+        {gallery.length > 0 && <section data-chapter="3" className="album-chapter page-section">
+          <Reveal><ChapterHeading number={3} eyebrow={copy.gallery.eyebrow}>{copy.gallery.title}</ChapterHeading></Reveal>
           <Reveal className="album-intro">
-            <div><p>Twelve frames. One unfolding story.</p><span>Use the arrows or swipe through the moments that brought us here.</span></div>
-            <a href={PRENUP_FILM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${identity.coupleNames}'s prenup film on Facebook`}><Play /> Watch our prenup film <ExternalLink /></a>
+            <div><p>{copy.gallery.intro}</p><span>{copy.gallery.instructions}</span></div>
+            {copy.gallery.filmUrl && <a href={copy.gallery.filmUrl} target="_blank" rel="noopener noreferrer" aria-label={`${copy.gallery.filmLabel} for ${displayNames}`}><Play /> {copy.gallery.filmLabel} <ExternalLink /></a>}
           </Reveal>
-          <Reveal amount={0.18}><Album active={activePhoto} onChange={setActivePhoto} coupleNames={identity.coupleNames} /></Reveal>
-        </section>
+          <Reveal amount={0.18}><Album active={activePhoto} onChange={setActivePhoto} coupleNames={displayNames} gallery={gallery} floral={assets.florals.wedding} /></Reveal>
+        </section>}
 
         <section data-chapter="4" className="rsvp-chapter page-section">
-          <div className="rsvp-backdrop"><img src={storyDetail} alt="" /></div>
+          {assets.storyDetail && <div className="rsvp-backdrop"><img src={assets.storyDetail} alt="" /></div>}
           <Reveal className="rsvp-card">
-            <FloralAccent src={floralCenter} className="floral-rsvp floral-rsvp--right" delay={0.15} />
-            <FloralAccent src={floralCenter} className="floral-rsvp floral-rsvp--left" delay={0.22} flip />
+            <FloralAccent src={assets.florals.center} className="floral-rsvp floral-rsvp--right" delay={0.15} />
+            <FloralAccent src={assets.florals.center} className="floral-rsvp floral-rsvp--left" delay={0.22} flip />
             <ChapterHeading number={4} eyebrow="The honor of your presence">RSVP</ChapterHeading>
-            <p className="rsvp-intro">This celebration would not be complete without the people who helped shape our story.</p>
-            <div className="guest-policy"><strong>A note about your invitation</strong><span>We have reserved one seat especially for you. Plus-ones and additional guests cannot be accommodated.</span></div>
+            <p className="rsvp-intro">{rsvp.intro}</p>
+            <div className="guest-policy"><strong>{rsvp.policyTitle}</strong><span>{rsvp.policyText}</span></div>
             <AnimatePresence mode="wait">
               {!submitted ? (
                 <motion.form key="form" onSubmit={submitRsvp} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <label><span>Your full name</span><input required autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="How should we welcome you?" /></label>
+                  <label><span>{rsvp.nameLabel}</span><input required autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder={rsvp.namePlaceholder} /></label>
                   <div className="form-row">
-                    <label><span>Will you join us?</span><select value={form.attendance} onChange={(event) => setForm({ ...form, attendance: event.target.value })}><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></label>
-                    <label><span>Reserved seats</span><select value={form.guests} onChange={(event) => setForm({ ...form, guests: event.target.value })}><option value="1">One seat — named guest only</option></select></label>
+                    <label><span>{rsvp.attendanceLabel}</span><select value={form.attendance} onChange={(event) => setForm({ ...form, attendance: event.target.value })}>{attendanceOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+                    <label><span>{rsvp.seatsLabel}</span><select value={form.guests} onChange={(event) => setForm({ ...form, guests: event.target.value })}>{seatOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
                   </div>
-                  <label><span>A note for {identity.coupleNames}</span><textarea rows="3" value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder="Share a wish, memory, or message…" /></label>
+                  {rsvp.allowGuestMessage && <label><span>{rsvp.messageLabel}</span><textarea rows="3" value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder={rsvp.messagePlaceholder} /></label>}
                   {rsvpError && <p className="rsvp-error" role="alert">{rsvpError}</p>}
-                  <button type="submit" disabled={submitting}>{submitting ? 'Sending your response…' : <>Send my response <Send /></>}</button>
+                  <button type="submit" disabled={submitting}>{submitting ? 'Sending your response…' : <>{rsvp.submitLabel} <Send /></>}</button>
                 </motion.form>
               ) : (
-                <motion.div key="thanks" className="rsvp-thanks" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}><div><Check /></div><p>Thank you, {form.name}.</p><span>{form.attendance === 'yes' ? 'Your place in our celebration is saved. We cannot wait to see you.' : 'Thank you for letting us know. You will be held close in our thoughts.'}</span></motion.div>
+                <motion.div key="thanks" className="rsvp-thanks" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}><div><Check /></div><p>Thank you, {form.name}.</p><span>{form.attendance === 'yes' ? rsvp.confirmation.accepted : rsvp.confirmation.declined}</span></motion.div>
               )}
             </AnimatePresence>
           </Reveal>
         </section>
 
         <section className="afterword page-section">
-          <Reveal className="gift-note"><Gift /><p>{gifts[0]?.title}</p><span>{gifts[0]?.description}</span><small>{gifts[0]?.details}</small></Reveal>
-          <Reveal className="faq-list">
-            <header className="faq-heading"><p>Guest guide</p><h2>A few thoughtful notes</h2><span>Everything you may wish to know before we celebrate together.</span></header>
+          {gifts[0] && <Reveal className="gift-note"><Gift /><p>{gifts[0].title}</p><span>{gifts[0].description}</span>{gifts[0].details && <small>{gifts[0].details}</small>}</Reveal>}
+          {faqs.length > 0 && <Reveal className="faq-list">
+            <header className="faq-heading"><p>{copy.guestGuide.eyebrow}</p><h2>{copy.guestGuide.title}</h2><span>{copy.guestGuide.intro}</span></header>
             <div className="faq-items">{faqs.map((faq, index) => <article key={faq.id} className={openFaq === faq.id ? 'is-open' : ''}><button type="button" onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)} aria-expanded={openFaq === faq.id}><em>{String(index + 1).padStart(2, '0')}</em><span>{faq.question}</span><motion.i animate={{ rotate: openFaq === faq.id ? 180 : 0 }}><ChevronDown /></motion.i></button><AnimatePresence>{openFaq === faq.id && <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{faq.answer}</motion.p>}</AnimatePresence></article>)}</div>
-          </Reveal>
-          <Reveal className="closing"><img src={logo} alt="" /><p>Until forever begins.</p><h2>{identity.coupleNames}</h2><span>{branding.signature}</span></Reveal>
+          </Reveal>}
+          <Reveal className="closing"><Monogram initials={identity.shortNames} className="sample-monogram--closing" /><p>{copy.closingLine}</p><h2>{displayNames}</h2><span>{branding.signature}</span></Reveal>
         </section>
       </main>
     </div>

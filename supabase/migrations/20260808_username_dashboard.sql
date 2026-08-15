@@ -117,7 +117,7 @@ grant execute on function public.get_wedding_rsvp_dashboard(text, text, text) to
 -- Initial temporary credentials for this wedding. Run this again with a new
 -- password whenever the owner requests a password change.
 select public.configure_wedding_owner(
-  'paola-and-ryan',
-  'p-and-r',
-  'p-and-r-Password'
+  'sample-wedding',
+  'sample-admin',
+  'replace-this-sample-password'
 );

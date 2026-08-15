@@ -10,7 +10,20 @@ export interface RSVPQuestion {
 
 export interface RSVPConfig {
   deadline: string;
+  allowPlusOne: boolean;
+  allowChildren: boolean;
+  defaultReservedSeats: number;
   allowGuestMessage: boolean;
+  intro: string;
+  policyTitle: string;
+  policyText: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  attendanceLabel: string;
+  seatsLabel: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitLabel: string;
   questions: RSVPQuestion[];
   confirmation: {
     accepted: string;

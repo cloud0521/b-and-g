@@ -1,9 +1,12 @@
-# Ellyn & Ramil — Digital Wedding Invitation
+# Bride & Groom — Sample Digital Wedding Invitation
 
 A reusable React, Vite, Tailwind CSS, Framer Motion, and Supabase wedding experience crafted by DreamZ.
 
-Client content is centralized in `src/data/weddings/ellyn-ramil.ts`, while the
+All editable wedding content and asset references are centralized in `src/data/wedding.ts`, while the
 experience layout and motion live in `src/App.jsx` and `src/styles.css`.
+
+The photographs under `src/assets/sample-wedding/` are temporary demonstration
+assets. Replace them through the imports at the top of `src/data/wedding.ts`.
 
 ## Local development
 

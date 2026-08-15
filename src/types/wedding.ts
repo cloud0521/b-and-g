@@ -53,8 +53,64 @@ export interface WeddingExperience {
     verse: string;
     citation: string;
     musicSrc?: string;
+    familyLine: string;
+    revealLine: string;
   };
   templateId: string;
+  assets: {
+    hero: string;
+    storyPortrait?: string;
+    storyDetail?: string;
+    promisePortrait?: string;
+    ceremonyVenue?: string;
+    receptionVenue?: string;
+    attireBackground?: string;
+    attirePalette?: string;
+    biblePrelude: string;
+    leftCurtain: string;
+    rightCurtain: string;
+    florals: {
+      corner: string;
+      center: string;
+      wedding: string;
+      cardBottom: string;
+    };
+  };
+  copy: {
+    coverKicker: string;
+    scrollCue: string;
+    story?: {
+      eyebrow: string;
+      title: string;
+      kicker: string;
+      heading: string;
+      text: string;
+      photoCaption?: string;
+      photoAlt?: string;
+      quote?: string;
+    };
+    promise?: {
+      eyebrow: string;
+      title: string;
+      text: string;
+      photoAlt?: string;
+    };
+    gallery: {
+      eyebrow: string;
+      title: string;
+      intro: string;
+      instructions: string;
+      filmLabel?: string;
+      filmUrl?: string;
+    };
+    attireNote: string;
+    guestGuide: {
+      eyebrow: string;
+      title: string;
+      intro: string;
+    };
+    closingLine: string;
+  };
   schedule: {
     ceremony: EventDetails;
     reception: EventDetails;
@@ -64,10 +120,10 @@ export interface WeddingExperience {
       colors: string[];
     };
   };
-  chapters: StoryChapter[];
+  chapters?: StoryChapter[];
   gallery: GalleryItem[];
-  entourage: EntourageMember[];
-  gifts: GiftOption[];
+  entourage?: EntourageMember[];
+  gifts?: GiftOption[];
   rsvp: RSVPConfig;
-  faqs: FAQItem[];
+  faqs?: FAQItem[];
 }

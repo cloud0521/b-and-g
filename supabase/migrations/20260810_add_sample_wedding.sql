@@ -1,4 +1,4 @@
--- Add Ellyn & Ramil to an existing multi-tenant wedding database.
+-- Add the reusable sample wedding to an existing multi-tenant database.
 -- This migration is idempotent and does not modify other weddings.
 
 insert into public.weddings (
@@ -8,9 +8,9 @@ insert into public.weddings (
   template_id,
   status
 ) values (
-  'ellyn-and-ramil2',
-  'Ellyn & Ramil',
-  '2027-05-22T15:00:00+08:00'::timestamptz,
+  'sample-wedding',
+  'Bride & Groom',
+  '2027-12-18T15:00:00+08:00'::timestamptz,
   'elegant-floral',
   'active'
 )

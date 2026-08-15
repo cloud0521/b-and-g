@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { EllynRamilWedding } from '../data/weddings/ellyn-ramil';
+import { sampleWedding } from '../data/wedding';
 import { AppProviders } from './providers';
 
 export function AppShell({ children }: { children: ReactNode }) {
-  return <AppProviders experience={EllynRamilWedding}>{children}</AppProviders>;
+  return <AppProviders experience={sampleWedding}>{children}</AppProviders>;
 }
