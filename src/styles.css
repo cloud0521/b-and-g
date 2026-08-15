@@ -357,7 +357,7 @@ button { color: inherit; }
 .rsvp-backdrop { position: absolute; inset: 0; }
 .rsvp-backdrop img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.58) contrast(.92); }
 .rsvp-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(39,16,24,.62),rgba(39,16,24,.76)); backdrop-filter: blur(4px); }
-.rsvp-card { position: relative; z-index: 2; width: min(100%,48rem); padding: clamp(4.5rem,7vw,6.5rem) clamp(2.5rem,7vw,6rem) clamp(4rem,6vw,5.5rem); border: 1px solid rgba(255,255,255,.5); background: linear-gradient(145deg,rgba(255,253,250,.985),rgba(249,239,234,.97)); box-shadow: 0 42px 110px rgba(18,7,10,.38); }
+.rsvp-card { position: relative; z-index: 2; box-sizing: border-box; width: min(100%,48rem); padding: clamp(4.5rem,7vw,6.5rem) clamp(2.5rem,7vw,6rem) clamp(4rem,6vw,5.5rem); border: 1px solid rgba(255,255,255,.5); background: linear-gradient(145deg,rgba(255,253,250,.985),rgba(249,239,234,.97)); box-shadow: 0 42px 110px rgba(18,7,10,.38); }
 .rsvp-card::before { position: absolute; inset: .7rem; z-index: 0; border: 1px solid rgba(183,144,109,.27); content: ''; pointer-events: none; }
 .floral-rsvp { width: clamp(9rem,15vw,12rem); filter: drop-shadow(0 12px 24px rgba(67,25,36,.12)); opacity: .78; }
 .floral-rsvp--right { top: -4.5rem; right: -3rem; rotate: 8deg; }
@@ -370,15 +370,15 @@ button { color: inherit; }
 .guest-policy { display: grid; gap: .45rem; max-width: 34rem; margin: 0 auto 2.75rem; padding: 1.15rem 1.5rem; border-top: 1px solid rgba(154,63,89,.18); border-bottom: 1px solid rgba(154,63,89,.18); text-align: center; }
 .guest-policy strong { color: #681b32; font-family: var(--font-body); font-size: .54rem; letter-spacing: .18em; text-transform: uppercase; }
 .guest-policy span { color: #755f65; font-family: var(--font-body); font-size: .68rem; line-height: 1.6; }
-.rsvp-card form { display: grid; gap: 1.75rem; max-width: 36rem; margin: 0 auto; }
-.rsvp-card label { display: grid; gap: .6rem; }
+.rsvp-card form { display: grid; width: 100%; max-width: 36rem; min-width: 0; gap: 1.75rem; margin: 0 auto; }
+.rsvp-card label { display: grid; min-width: 0; gap: .6rem; }
 .rsvp-card label > span { color: #815766; font-family: var(--font-body); font-size: .52rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-.rsvp-card input, .rsvp-card select, .rsvp-card textarea { width: 100%; border: 1px solid rgba(104,27,50,.16); border-radius: 0; outline: none; background: rgba(255,255,255,.42); color: #45252f; font-family: var(--font-heading); font-size: 1.15rem; transition: border-color .25s ease, background .25s ease, box-shadow .25s ease; }
+.rsvp-card input, .rsvp-card select, .rsvp-card textarea { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; border: 1px solid rgba(104,27,50,.16); border-radius: 0; outline: none; background: rgba(255,255,255,.42); color: #45252f; font-family: var(--font-heading); font-size: 1.15rem; transition: border-color .25s ease, background .25s ease, box-shadow .25s ease; }
 .rsvp-card input, .rsvp-card select { height: 3.35rem; padding: 0 .9rem; }
 .rsvp-card textarea { min-height: 6rem; padding: .9rem; resize: vertical; }
 .rsvp-card input:focus, .rsvp-card select:focus, .rsvp-card textarea:focus { border-color: rgba(122,23,53,.58); background: rgba(255,255,255,.72); box-shadow: 0 0 0 3px rgba(122,23,53,.06); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.rsvp-card form > button { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .75rem; padding: 1.15rem 1.5rem; border: 1px solid #681b32; background: #681b32; color: white; cursor: pointer; font-family: var(--font-body); font-size: .58rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 12px 28px rgba(104,27,50,.18); transition: transform .25s ease, background .25s ease; }
+.form-row { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; }
+.rsvp-card form > button { display: flex; box-sizing: border-box; width: 100%; min-height: 3.55rem; align-items: center; justify-content: center; gap: .8rem; margin-top: .75rem; padding: 1.15rem 1.5rem; border: 1px solid #681b32; background: #681b32; color: white; cursor: pointer; font-family: var(--font-body); font-size: .58rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 12px 28px rgba(104,27,50,.18); transition: transform .25s ease, background .25s ease, opacity .25s ease; }
 .rsvp-card form > button:hover { background: #551327; transform: translateY(-1px); }
 .rsvp-card form > button svg { width: .95rem; }
 .rsvp-card form > button:disabled { opacity: .6; }
